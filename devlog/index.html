@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devlog · MUSIC DOUGH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="../assets/site.js"></script><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/style.css"><meta name="description" content="Notes from making Torantoran. 토란토란을 만들며 남긴 기록."><style>.gnav a{color:inherit}.gnav li a.cur{font-weight:500}
+:root{--off:#0e0e0d;--body:#f4f3ee;--shade:#e3e2dc;--line:#b9b8b1;--ink:#1c1c1c;--soft:#6e6e6a;--org:#f0662a;--amb:#e3922f;--led:#5fa36b;--sil:#dfdfd9;--sil1:#e5e5e0;--sil2:#d8d8d2;--edge:#8c8c86;--off2:#c4c4bd}
+*{box-sizing:border-box}html,body{margin:0;background:var(--body);color:var(--ink)}
+body{font:16px/1.9 'Noto Sans KR',-apple-system,'Apple SD Gothic Neo',sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wrap{max-width:720px;margin:0 auto;padding:40px 22px 100px}
+.top{padding-bottom:30px}
+.brand{display:flex;align-items:center;gap:10px;font:500 11.5px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--soft)}
+.led{width:8px;height:8px;border-radius:50%;background:var(--led);box-shadow:0 0 0 2px #d4e6d7,0 0 8px #5fa36b99}
+h1{font-weight:300;font-size:clamp(30px,6.4vw,46px);line-height:1.25;letter-spacing:-.03em;margin:26px 0 12px}
+h1 b{font-weight:700}
+.sub{color:var(--soft);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;background:var(--off);border-radius:6px;box-shadow:inset 0 2px 6px #000a,0 0 0 1px var(--edge),0 1px 0 #fff;overflow:hidden}
+.stats span{padding:16px 16px 14px;border-right:1px solid #2a2a27;font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8d8c84;text-transform:uppercase}
+.stats span:last-child{border:0}
+.stats b{display:block;font:500 30px/1.1 'IBM Plex Mono',monospace;color:var(--amb);letter-spacing:0;margin-bottom:6px;text-shadow:0 0 12px #e3922f55}
+nav#nav{position:sticky;top:48px;z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:14px 0;background:linear-gradient(var(--body) 78%,#f4f3ee00)}
+nav button{font:500 12.5px 'Noto Sans KR',sans-serif;letter-spacing:.02em;color:var(--ink);cursor:pointer;padding:9px 16px;border-radius:7px;border:1px solid var(--edge);background:linear-gradient(180deg,#fafaf7,#e6e5df);box-shadow:0 2px 0 #b3b2ab,0 3px 4px #0002}
+nav button:active{transform:translateY(1px);box-shadow:0 1px 0 #b3b2ab}
+nav button.on{color:#fff;background:linear-gradient(180deg,#f57a40,#e45a1f);border-color:#b8460f;box-shadow:0 2px 0 #a63d0c,0 3px 6px #f0662a55}
+section.pane{display:none}section.pane.on{display:block}
+h2{font-weight:700;font-size:clamp(24px,4.6vw,32px);line-height:1.3;letter-spacing:-.03em;margin:56px 0 6px}
+h3{font-weight:700;font-size:16px;margin:34px 0 6px;letter-spacing:-.01em}
+p.dt{font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--org);margin:0 0 14px}
+.lead{font-size:clamp(19px,3.6vw,23px);line-height:1.6;font-weight:300;letter-spacing:-.02em;margin:14px 0 26px}
+p{margin:0 0 16px;color:#2c2c2a}.sig{color:var(--soft);font:400 12.5px 'IBM Plex Mono',monospace;margin-top:30px}
+.note{color:var(--soft);font-size:14px}a{color:var(--org)}
+hr.sep{border:0;height:1px;background:linear-gradient(90deg,var(--line),#b9b8b100);margin:56px 0 0}
+ul{padding-left:20px;margin:6px 0 18px}li{margin:5px 0;color:#2c2c2a}
+.panel{background:linear-gradient(180deg,var(--sil1),var(--sil) 55%,var(--sil2));border:1px solid var(--edge);border-radius:6px;box-shadow:inset 0 2px 4px #00000029,inset 0 -1px 0 #ffffffb3}
+.sub2{color:var(--soft);font-size:13.5px;margin:0 0 18px}
+.chart{display:flex;align-items:flex-end;gap:5px;height:150px;margin:18px 0 0;padding:26px 14px 34px;position:relative}
+.chart{background:linear-gradient(180deg,var(--sil1),var(--sil) 55%,var(--sil2));border:1px solid var(--edge);border-radius:6px;box-shadow:inset 0 2px 4px #00000029,inset 0 -1px 0 #ffffffb3}
+.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;background:repeating-linear-gradient(180deg,transparent 0 5px,#c4c4bd55 5px 6px)}
+.bar i{display:block;width:100%;background:linear-gradient(180deg,#f57a40,var(--org));border-radius:1px}
+.bar span{position:absolute;bottom:-26px;font:400 9px 'IBM Plex Mono',monospace;color:var(--soft);transform:rotate(-55deg);transform-origin:left top;left:35%;white-space:nowrap}
+.bar b{position:absolute;top:-17px;font:400 9.5px 'IBM Plex Mono',monospace;color:var(--soft)}
+.capt{font:400 11.5px 'IBM Plex Mono',monospace;color:var(--soft);margin:10px 0 34px;letter-spacing:.06em}
+.tl{position:relative;padding:0 0 30px 30px;border-left:1px solid var(--line);margin-left:6px}
+.tl .dot{position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--body);border:2px solid var(--org)}
+.tl.rest .dot{border-color:var(--line)}.tl.rest h4{color:var(--soft)}
+.tl .d{font:500 13px 'IBM Plex Mono',monospace;color:var(--org);letter-spacing:.04em}
+.tl .m{font:400 11.5px 'IBM Plex Mono',monospace;color:var(--soft);margin:0 0 2px}
+.tl h4{margin:4px 0 6px;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.tl p{color:var(--soft);margin:0 0 6px;font-size:14.5px}.tl ul{margin:6px 0 0;padding-left:18px}.tl li{font-size:14.5px}
+.ver{background:#fbfbf8;border:1px solid var(--edge);border-radius:8px;padding:8px 24px 18px;margin:0 0 20px;box-shadow:0 1px 0 #fff,0 6px 18px #0000000d}
+.ver h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:16px 0 10px}
+.vn{font-weight:300;font-size:34px;letter-spacing:-.04em}.vd{font:400 11.5px 'IBM Plex Mono',monospace;color:var(--soft)}
+.vnote{color:var(--soft);font-size:13.5px;margin:0 0 8px}
+.cat{display:inline-flex;align-items:center;gap:7px;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--soft);margin:16px 0 2px}
+.cat:before{content:"";width:7px;height:7px;border-radius:50%}
+.cat.add:before{background:var(--led)}.cat.chg:before{background:var(--amb)}.cat.fix:before{background:var(--org)}
+.grp{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--soft);padding-bottom:8px;border-bottom:1px solid var(--line);margin-top:44px}
+.err{background:#fbfbf8;border:1px solid var(--edge);border-left:3px solid var(--org);border-radius:6px;padding:14px 20px 6px;margin:0 0 16px}
+.err h4{margin:0 0 10px;font-size:16.5px;font-weight:700;letter-spacing:-.015em}.en{font:500 12px 'IBM Plex Mono',monospace;color:var(--org);margin-right:10px}
+.err p{font-size:14.5px;margin:0 0 9px}.lab{display:inline-block;min-width:76px;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--soft);margin-right:8px}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);font:400 11.5px 'IBM Plex Mono',monospace;color:var(--soft);letter-spacing:.06em}
+@media(max-width:520px){body{font-size:15.5px}.stats span{padding:13px 10px 11px;font-size:9px}.stats b{font-size:23px}.bar span{display:none}.lab{display:block}.ver{padding:6px 16px 14px}nav button{padding:8px 12px}}
+</style></head><body><div class="gnav"><div class="in"><a class="logo" href="../"><i></i><span>MUSIC DOUGH</span></a><ul>
+<li><a href="../torantoran/">토란토란</a></li><li><a href="../devlog/" class="cur">Devlog</a></li><li><a href="../#contact">Contact</a></li>
+<li><span class="lang"><button data-l="ko">KO</button><button data-l="en">EN</button></span></li></ul></div></div><div class="wrap"><p lang="en" class="sub2" style="border:1px solid var(--edge);border-radius:8px;padding:10px 14px;background:#fbfbf8">The devlog is written in Korean. An English version is in progress.</p>
+<header class="top"><div class="brand"><i class="led"></i>MUSIC DOUGH · DEVLOG</div>
+<h1>토란토란을 만들며<br><b>남긴 기록.</b></h1>
+<div class="sub">날짜와 시각으로, 있는 그대로. 2026.11 –</div>
+<div class="stats"><span><b>9</b>versions</span><span><b>493</b>commits · 11/24–12/13</span><span><b>1</b>rest day · 12/5</span></div></header>
+<nav id="nav"><button data-p="story" class="on">이야기</button><button data-p="time">타임라인</button><button data-p="chg">변경 기록</button><button data-p="err">오류 사례</button></nav>
+<section class="pane on" id="story"><h2>01 · 왜 토란토란을 만들었나</h2>
+<p class="lead">있는 그대로 표현할 수 있는, 조용한 온라인 공간이 있었으면 했다.</p>
+<p>온라인에서는 머물려던 이유와 상관없는 것들에 시선이 계속 끌려갔다. 꾸미지 않은 표현이 그대로 놓일 공간이 필요했다. 시간을 정해 두고 기도하고 싶었는데 아이폰 시계 알람만으로는 부족해서, 가볍게 만들어 보기 시작했다.</p>
+<h3>만드는 방식</h3>
+<p>11월 중순 Codex와 기획·첫 개발을 시작했고, 중간에 Claude로 옮겼다. 방향, 결정, 실기기 테스트, 책임은 내가 맡는다. 바이브 코딩이고, 숨기지 않는다.</p>
+<p>기록은 11/24부터 날짜순으로 쓴다. 쉰 날은 쉰 날, 틀린 것은 틀린 대로 쓴다.</p>
+<h3>토란토란은</h3>
+<p>나만의 작은 방 '토끼굴'에서 기도를 기록하고, 카세트로 찬양과 공간 소리를 섞어 듣고, 토담이와 함께 머무는 앱이다.</p>
+<p class="sig">— MUSIC DOUGH, 2026.12.18</p>
+<hr class="sep">
+<h2>02 · 카세트에서 시작했다</h2>
+<p class="dt">11월 중순 –</p>
+<p>토란토란의 첫 형태는 카세트였다. 기도를 남기고, 카세트를 눌러 피아노 소리와 공간 소리를 섞어 듣는 작은 방이었다. 카세트는 지금도 방 안에 있다. 누르면 말풍선과 함께 켜지고, 상자 모양과 색은 처음 정한 그대로다.</p>
+<p>카세트는 내가 음악을 들은 첫 기기였다. 이후 소니 워크맨, MD 플레이어, CD 플레이어, MP3를 거쳐 지금의 스트리밍까지 왔다.</p>
+<p>아날로그 하면 가장 먼저 떠오르는 건 LP일 수 있다. 하지만 나에게는 스위치를 차카닥 열고 테이프를 넣고, 다 들으면 뒤집던 카세트의 기억이 따뜻함으로 남아 있다. 토란토란의 방에 카세트를 둔 이유다.</p>
+<hr class="sep">
+<h2>03 · 사용자의 말에서 빔프로젝터까지</h2>
+<p class="dt">12/6</p>
+<p>앱을 열어 본 사람들이 다양한 음악을 듣고 싶어 했다. 개인 개발자가 음악 서비스와 계약을 맺는 일은 쉽지 않다고 판단했다. (내 판단이며, 사실로 단정하지 않는다.) 그래서 직접 음악을 넣는 대신 사용자가 가진 유튜브 링크를 방 안에서 틀 수 있게 하는 방법을 골랐다.</p>
+<p>처음에는 토끼 모양 디자인이 나왔지만, 원하는 토란토란의 아날로그적인 감성을 위해 카세트와 같은 상자 구조와 색, 통풍 슬롯과 다이얼, 위로 향한 렌즈를 가진 프로젝터로 바꿨다. 12/6 하루에만 세 번 디자인을 바꿨다.</p>
+<ul>
+<li>벽 화면을 영상 규격 16:9로 맞추고 검은 띠를 없앴다.</li>
+<li>화면이 너무 주인공이 되지 않게 크기를 줄였다.</li>
+<li>화면을 접으면 영상은 일시정지하고, 숨긴 채 재생하지 않는다.</li>
+<li>프로젝터는 가구처럼 끌어 옮기고, 화면이 따라온다.</li>
+</ul>
+<p>실수도 있었다. 12/6 밤에 빔프로젝터 채널이 저장되지 않는 버그를 찾았고, 이미 만든 빌드(77)는 내보내지 않고 수정본으로 교체했다. 이후 프로젝터를 창고에 넣으면 꺼낼 곳이 없는 결함도 나와 창고 목록에 추가했다.</p>
+<hr class="sep">
+<h2>04 · 돈이 오가는 앱의 첫 시험</h2>
+<p class="dt">11/24 – 11/25</p>
+<p>토란토란에는 앱 안의 재화 '토콩'이 있다. 돈이 오가는 기능은 정상 흐름만 맞아서는 부족하다고 생각했다. 구매와 환불이 장부에 정확히 한 번씩만 반영되는지, 실패했을 때 어떻게 되는지를 먼저 봤다.</p>
+<ul>
+<li>Apple 샌드박스에서 구매 +12, 환불 −12가 서버 장부에 각각 한 번씩만 반영되는 것을 확인했다. 환불은 요청 약 10분 뒤에 반영됐다.</li>
+<li>환불 창이 "연결할 수 없음"으로 나오던 원인은 TestFlight에서 실제 Apple 계정으로 시험했기 때문이었다. 샌드박스 전용 테스트 계정을 만들어 로그인하자 정상 동작했다.</li>
+<li>결제와 환불 조건을 충전 버튼 바로 위에 표시했다.</li>
+<li>1.0에는 상품을 12토콩 1종만 넣었다. 서버 장부가 12토콩만 처리하도록 검증됐기 때문이다. 나머지 상품은 업데이트에서 추가하기로 했다.</li>
+</ul>
+<p>운영 서버에 닿는 변경은 내가 직접 승인하는 것으로 정했다. 시험은 빠르게 하되, 돈과 장부에 닿는 부분은 건너뛰지 않았다.</p>
+<hr class="sep">
+<h2>05 · 첫 번째 심사 거절</h2>
+<p class="dt">11/26</p>
+<p>11/26 오전, Apple이 1.0(62)을 거절했다. 심사 기기는 iPad Air였다. 사유는 세 가지였다.</p>
+<ul>
+<li>생년월일과 전화번호를 필수로 받고 있었다.</li>
+<li>앱에 테스트 상품만 보인다는 지적이었다.</li>
+<li>계정 삭제 기능을 찾을 수 없다는 지적이었다.</li>
+</ul>
+<p>정해야 할 것이 많았다. 내가 정한 방향은 이랬다.</p>
+<ul>
+<li>가입은 "만 14세 이상" 확인만 받고, 생년월일은 선택으로 바꿨다. 전화번호 입력은 뺐다. 대신 연령 확인이 본인 선언이라 약해진다. 법적으로 충분한지는 아직 확인하지 못했다.</li>
+<li>계정 삭제 버튼을 로그인한 모든 상태에서 보이게 했다. 프로필이 덜 끝난 상태에서는 삭제 화면 클릭이 막히던 문제도 고쳤다.</li>
+<li>테스트 환불 버튼을 없앴다. 두 번째 지적의 정확한 원인은 추정이었다.</li>
+<li>연락처 친구 찾기 버튼은 1.0에서 숨겼다.</li>
+</ul>
+<p>고친 뒤 iPad와 iPhone 실기기에서 샌드박스 충전과 계정 삭제를 확인하고, 삭제 흐름은 화면 녹화로 남겼다. 재제출 후 12/2에 공개됐다.</p>
+<hr class="sep">
+<h2>06 · 동의를 따로 받기로 했다</h2>
+<p class="dt">11/27</p>
+<p>교회와 기도 정보는 민감한 정보라고 판단했다. 처리방침 초안에는 "이 방침은 별도로 필요한 민감정보 처리 동의를 대신하지 않는다"고 적혀 있었는데, 정작 별도 동의 기능은 꺼져 있었다. 문서가 약속한 것을 앱이 하지 않는 상태였다.</p>
+<p>11/27 오후에 정식 공개 전에 별도 동의를 적용하기로 결정했다. 교회·기도 정보는 가입 동의와 분리해서 따로 묻는다. 그렇게 만든 빌드가 iOS 65, Android 3이다.</p>
+<p>그날 밤 65 업로드가 실패했다. 개발 도구에 Apple 계정이 로그인되어 있지 않았던 것이 원인이었고, 로그인하자 성공했다.</p>
+<hr class="sep">
+<h2>07 · 실기기에서만 보인 것들</h2>
+<p class="dt">11/29 – 12/4</p>
+<p>시뮬레이터와 에뮬레이터에서 문제가 없어도 실기기에서 다른 결과가 나오는 일이 반복됐다.</p>
+<ul>
+<li>11/29 안드로이드에서 방 그림이 복제되어 남았다. 에뮬레이터에서 효과를 하나씩 꺼 가며 원인을 찾았고, 애니메이션 세 가지와 팝업 뒤 배경 흐림 효과가 문제였다.</li>
+<li>11/29 저녁 아이폰 실기기에서 교회 관리자 화면의 불빛 결함을 찾아 72·10 빌드에서 고쳤다.</li>
+<li>11/29 심사 계정의 Google 로그인에 추가 확인이 걸릴 위험을 발견해 심사 전용 이메일 로그인을 준비했다.</li>
+<li>11/30 개발용 안내창을 지우고 73 빌드를 만들어 Apple에 제출했다.</li>
+<li>12/2 공개 후 판매 스위치를 켜고 실결제 1건이 장부에 정확히 반영되는지 확인했다.</li>
+<li>12/4 한국 109 상담 전화 연결 링크가 잘못된 것을 발견해 1.0.1 긴급 수정을 만들었다. 실기기 발신은 확인하지 못했다.</li>
+</ul>
+<p>배운 것은 하나다. 환경이 달라지면 결과도 달라진다. 그래서 에뮬레이터, 시뮬레이터, 실기기에서 확인한 것을 나눠서 적는다.</p>
+</section>
+<section class="pane" id="time"><h2>타임라인</h2><p class="sub2">하루 커밋 수(11/24–12/13). 12/14–12/18 작업은 그때 커밋하지 않고 HANDOFF 기록으로 남겼다가 12/18에 묶어서 커밋했다.</p><div class="chart"><div class="bar"><i style="height:39%"></i><span>11/24</span><b>27</b></div><div class="bar"><i style="height:62%"></i><span>11/25</span><b>43</b></div><div class="bar"><i style="height:40%"></i><span>11/26</span><b>28</b></div><div class="bar"><i style="height:34%"></i><span>11/27</span><b>24</b></div><div class="bar"><i style="height:31%"></i><span>11/28</span><b>22</b></div><div class="bar"><i style="height:46%"></i><span>11/29</span><b>32</b></div><div class="bar"><i style="height:24%"></i><span>11/30</span><b>17</b></div><div class="bar"><i style="height:18%"></i><span>12/01</span><b>13</b></div><div class="bar"><i style="height:33%"></i><span>12/02</span><b>23</b></div><div class="bar"><i style="height:60%"></i><span>12/03</span><b>42</b></div><div class="bar"><i style="height:13%"></i><span>12/04</span><b>9</b></div><div class="bar"><i style="height:2%"></i><span>12/05</span><b>0</b></div><div class="bar"><i style="height:100%"></i><span>12/06</span><b>69</b></div><div class="bar"><i style="height:95%"></i><span>12/07</span><b>66</b></div><div class="bar"><i style="height:73%"></i><span>12/08</span><b>51</b></div><div class="bar"><i style="height:14%"></i><span>12/09</span><b>10</b></div><div class="bar"><i style="height:2%"></i><span>12/10</span><b>1</b></div><div class="bar"><i style="height:2%"></i><span>12/11</span><b>2</b></div><div class="bar"><i style="height:17%"></i><span>12/12</span><b>12</b></div><div class="bar"><i style="height:2%"></i><span>12/13</span><b>2</b></div></div><div class="capt">▲ 날짜별 기록 횟수</div><div class="tl"><div class="dot"></div><div class="d">11/10 – 11/23</div><div class="m">Codex</div><h4>Codex와 시작</h4><p>기획과 첫 개발. 이 기간은 커밋이 아니라 파일 흔적으로만 남아 있어 날짜별 시각은 적지 않는다(11/12 파일 356개, 11/13 409개, 11/14 221개).</p><ul><li>계정·삭제·재생 기록 설계</li><li>음원 권리 검토</li><li>Android 시험</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">11/24</div><div class="m">27 commits · 11:11–21:10</div><h4>1.0 범위 고정, 기록 시작</h4><p>이날부터 날짜와 시각을 남긴다.</p><ul><li>간편 로그인, 심사 계정, iOS 16 기준 확정</li><li>개인정보 매니페스트(15개 데이터 유형)</li><li>Apple 샌드박스 결제·환불 시험, 운영 서버 반영</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">11/25</div><div class="m">43 commits · 00:03–22:26</div><h4>Android 서명, 결제 안내</h4><ul><li>Play 내부 테스트 준비</li><li>결제·환불 조건을 충전 버튼 위에 표시</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">11/26</div><div class="m">28 commits · 02:05–23:42</div><h4>Apple 1.0(62) 심사 거절</h4><p>사유 세 가지: 필수 입력, 테스트 상품 노출, 계정 삭제 안내.</p><ul><li>수정 63·64, iPad·iPhone 실기기 샌드박스 충전 성공</li><li>실기기 계정 삭제 확인(화면 녹화)</li><li>재제출</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">11/27</div><div class="m">24 commits · 03:02–23:45</div><h4>Android 1.0 내부 출시, 동의 설계</h4><ul><li>Play 내부 테스트에 1.0(2) 출시</li><li>교회·기도 정보는 별도 동의로 분리하기로 결정(65)</li><li>밤: 65 업로드 실패(개발 도구에 Apple 계정이 없어서) → 해결</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">11/28</div><div class="m">22 commits · 00:00–23:59</div><h4>실기기 피드백 66~68</h4><ul><li>엔터로 전송, 줄전구 세 가지 색, 톱니 꾸미기 버튼</li><li>밤 방 불빛, 방 안 말풍선, 환영 안내</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">11/29</div><div class="m">32 commits · 00:41–20:58</div><h4>안드로이드 그림 복제 오류</h4><ul><li>안드로이드에서 방 그림이 복제되어 남던 문제 원인 찾아 수정</li><li>처리방침을 뮤직도우 사이트로 이전</li><li>기능 투어, 심사용 이메일 로그인, iOS 72·Android 10</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">11/30</div><div class="m">17 commits · 00:57–22:06</div><h4>73 빌드, 심사 제출</h4><ul><li>개발용 안내창 제거 후 iOS 73·Android 11</li><li>19:31 Apple 심사 제출</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">12/01</div><div class="m">13 commits · 11:43–18:11</div><h4>사업자 서류</h4><ul><li>D&amp;B 주소 정정, 통신판매업 신고 접수</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">12/02</div><div class="m">23 commits · 11:42–22:28</div><h4>iOS 1.0 공개</h4><p>17시 42분경 대한민국 App Store에 공개.</p><ul><li>운영 판매 스위치를 켜고 실결제 1건을 장부에서 확인</li><li>튜토리얼 쇼츠 공개</li><li>영어 지원 시작(화면 문구를 사전으로 옮기는 작업)</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">12/03</div><div class="m">42 commits · 00:48–20:10</div><h4>영어 번역</h4><ul><li>약 60개 화면 모듈의 문구를 한국어·영어 사전으로 이전</li><li>영어 성경(World English Bible), 지역별 기도 안전 안내</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">12/04</div><div class="m">9 commits · 00:44–18:56</div><h4>109 링크 오류, 1.0.1 긴급 수정</h4><ul><li>한국 109 상담 전화 버튼이 잘못 연결된 것을 발견</li><li>언어 설정, 첫 가입 화면 단순화</li></ul></div>
+<div class="tl rest"><div class="dot"></div><div class="d">12/05</div><div class="m">쉰 날</div><h4>쉰 날</h4><p>커밋 기록 없음.</p></div>
+<div class="tl"><div class="dot"></div><div class="d">12/06</div><div class="m">69 commits · 09:35–23:55</div><h4>빔프로젝터, 1.1.1 · 1.1.2</h4><p>카세트 컨셉을 사용자 의견을 듣고 바꾼 날.</p><ul><li>유튜브 링크로 영상을 쏘는 빔프로젝터 도입</li><li>프로젝터 채널 저장 버그 발견 → 교체 빌드</li><li>알림 소리 지연 단축(서버 발송 10초 → 2초)</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">12/07</div><div class="m">66 commits · 00:39–23:17</div><h4>1.1.3</h4><ul><li>알림 소리 하나로 통일, 실시간 연결 재접속</li><li>겨울 소품과 눈 날씨, 직접 녹음한 곡 'Ordinary Day'</li><li>Android 1.1.3 승인·공개</li><li>인스타그램 첫 릴스</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">12/08</div><div class="m">51 commits · 01:07–23:45</div><h4>1.1.4 친구·기도모임</h4><ul><li>친구 초대·방문, 기도모임 토담이 모으기</li><li>영어 스토어 설명, 미국 출시 준비</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">12/09</div><div class="m">10 commits · 00:10–09:54</div><h4>말씀 추천, 성경 정리</h4><ul><li>말씀 추천을 기도 내용에 맞춘 117가지 상황으로</li><li>한국어 성경 31,102절을 장별로 대조해 누락·밀림 수정</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">12/10 – 12/11</div><div class="m">3 commits</div><h4>심사 대기</h4><p>Apple 1.1.4가 54시간째 대기 → 상태 문의.</p></div>
+<div class="tl"><div class="dot"></div><div class="d">12/12</div><div class="m">12 commits · 09:58–12:04</div><h4>1.1.5 빌드</h4><ul><li>'사랑이 무엇일까요' 기도에 평안 말씀이 나오던 오류 수정</li><li>말씀 상황 217개로 확대</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">12/13</div><div class="m">2 commits</div><h4>1.1.5 제출</h4><p>1.1.4를 심사에서 빼고 1.1.5로 교체 제출.</p></div>
+<div class="tl"><div class="dot"></div><div class="d">12/14</div><div class="m">—</div><h4>1.1.5 출시(미국 포함)</h4><p>Apple·Google 모두 반영.</p><ul><li>영상 시리즈 시작</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">12/15</div><div class="m">—</div><h4>말씀 카드, 피아노 곡</h4><ul><li>말씀 카드 25장</li><li>따뜻한 피아노 5곡 추가</li><li>TestFlight 1.1.6(91, 92)</li></ul></div>
+<div class="tl"><div class="dot"></div><div class="d">12/17 – 12/18</div><div class="m">—</div><h4>1.1.6 출시</h4><p>iOS 심사 통과(12/18 오전 5:26) 후 출시, Play 변경 6개 게시.</p><ul><li>스토어 이름·소개·키워드 한국어·영어 정리</li><li>영어 기능 소개 쇼츠·릴스</li></ul></div></section>
+<section class="pane" id="chg"><h2>변경 기록</h2><p class="sub2">버전마다 추가·변경·수정. 작은 수정도 넣는다.</p><section class="ver"><h3><span class="vn">v1.1.6</span><span class="vd">2026-12-18 출시 (iOS 빌드 94, Android 25)</span></h3>
+<div class="cat add">추가</div><ul>
+<li>말씀 카드: 성구가 담긴 카드 25장(말씀·크리스마스·새해·명절). 카드 보내기, 움직이는 감상, 곡 고르기</li>
+<li>카세트에 따뜻한 피아노 곡 5곡, 직접 편곡한 크리스마스 곡(천사들의 노래가, 베들레헴 작은 골 등)</li></ul>
+<div class="cat chg">변경</div><ul>
+<li>스토어 이름·소개·키워드를 한국어·영어로 정리(검색에서 기도 알람·말씀 묵상이 잡히도록)</li></ul>
+<div class="cat fix">수정</div><ul>
+<li>메신저 반응 속도 개선</li>
+</section>
+<section class="ver"><h3><span class="vn">v1.1.5</span><span class="vd">2026-12-14 출시 (iOS 90, Android 24)</span></h3>
+<div class="cat add">추가</div><ul>
+<li>기도 내용에 맞춰 말씀을 추천하는 방식: 상황 117개 → 217개로 확대, 같은 상황에서 말씀이 돌아가며 나오게 함</li>
+<li>기도모임 시간에 모인 토담이를 바닥에 모아 움직일 수 있고 일정 말풍선 표시</li></ul>
+<div class="cat fix">수정</div><ul>
+<li>한국어 성경의 누락·밀린 절 31,102절 재정리(원본 자체 결함)</li>
+<li>"사랑이 무엇일까요" 같은 질문에 평안 말씀이 나오던 문제</li>
+<li>방문한 토담이가 방 주인 크기로 그려지게 함</li>
+<li>성경 읽기 창이 아이폰 상태 표시줄에 가려지던 문제</li>
+</section>
+<section class="ver"><h3><span class="vn">v1.1.4</span><span class="vd">2026-12-08 개발 (Android 22, iOS 88)</span></h3>
+<p class="vnote">iOS는 Apple 심사가 길어져 12/13에 1.1.5로 교체 제출했다. 내용은 1.1.5에 함께 들어갔다.</p>
+<div class="cat add">추가</div><ul>
+<li>친구 초대(검색 탭, 초대 코드), 친구 방 바로 방문, 무작위 토담이 방문, 검색한 방 보기</li>
+<li>검색에서 친구 상태 표시, 요청 취소, 친구 끊기</li>
+<li>안드로이드 공유창으로 친구 초대 보내기</li>
+<li>방 안 말풍선과 프로젝터 화면을 방 어디로나 옮기기</li>
+<li>카세트를 열면 바로 플레이어, 미니 플레이어</li></ul>
+<div class="cat chg">변경</div><ul>
+<li>교회 동의 단계를 첫 교회 화면에서 안내</li>
+<li>방 포스트잇을 방 맨 위에도 붙이게 함</li></ul>
+<div class="cat fix">수정</div><ul>
+<li>방 버튼 중복과 빈 믹서 아이콘</li>
+<li>상점에서 토콩을 살 수 없는 이유를 운영자가 아니라 구매자에게 보이게 함</li>
+<li>교회 이름이 그대로일 때 프로필 동의에서 막히던 문제</li>
+</section>
+<section class="ver"><h3><span class="vn">v1.1.3</span><span class="vd">2026-12-07 (Android 17 출시, iOS 83 업로드)</span></h3>
+<p class="vnote">iOS 쪽 반영 경로는 기록에서 추가 확인이 필요하다.</p>
+<div class="cat add">추가</div><ul>
+<li>읽음 표시 설계, 겨울 날씨(눈)와 겨울 소품 5종(눈 트리, 벽난로, 눈사람 등)</li>
+<li>직접 녹음한 곡 "Ordinary Day" 카세트 추가</li>
+<li>프로젝터 보관함에 "내 물건" 폴더</li></ul>
+<div class="cat chg">변경</div><ul>
+<li>새 메시지 알림 소리를 하나로 통일하고, 앱이 열려 있을 때는 한 번만 울리게 함</li></ul>
+<div class="cat fix">수정</div><ul>
+<li>실시간 연결이 끊긴 뒤 다시 연결하고 놓친 변경을 따라잡게 함</li>
+<li>애플 신규 가입자가 프로필 입력 없이 시작하게 함</li>
+<li>불꽃 놀이 위치가 흔들림 애니메이션 아래에서 어긋나던 문제</li>
+</section>
+<section class="ver"><h3><span class="vn">v1.1.2</span><span class="vd">2026-12-06 (iOS 78, Android 16)</span></h3>
+<div class="cat add">추가</div><ul>
+<li>대화 목록에 최신 메시지 표시, 대화 탭 안 읽은 수, 친구 요청 숫자 표시</li>
+<li>사진·짧은 영상 보내기(＋ 메뉴)</li>
+<li>새 메시지가 오면 곧바로 알려 주는 실시간 알림 연결</li></ul>
+<div class="cat chg">변경</div><ul>
+<li>닫기(X)와 전원 스위치를 하나의 모양으로 통일</li></ul>
+<div class="cat fix">수정</div><ul>
+<li>프로젝터 채널을 "목록에 추가" 없이 "저장"하면 입력한 채널이 사라지던 문제(교체 빌드 78)</li>
+<li>프로필이 아직 열리는 중에 다른 계정 로그아웃 버튼이 보이던 문제</li>
+<li>푸시 알림 소리가 2~3초 늦던 문제(서버 발송 주기 10초 → 2초)</li>
+</section>
+<section class="ver"><h3><span class="vn">v1.1.1</span><span class="vd">2026-12-06 (iOS 76, Android 14)</span></h3>
+<div class="cat add">추가</div><ul>
+<li>프로젝터: 링크 10개, 자동 다음 영상, 화면 끄기 버튼, 재생 감시</li>
+<li>오래된 앱에 스토어 업데이트를 안내하는 최소 버전 확인</li>
+</section>
+<section class="ver"><h3><span class="vn">v1.1</span><span class="vd">2026-12-06 (iOS 75, Android 13, 내부 테스트)</span></h3>
+<div class="cat add">추가</div><ul>
+<li>영어 지원: 모든 화면 문구를 한국어·영어 사전으로 옮김(약 60개 모듈), 영어 성경(World English Bible), 지역별 기도 안전 안내 번호, 기기 언어를 따르는 언어 설정</li>
+<li>빔프로젝터: 방 안 프로젝터와 벽 화면, 유튜브 링크 재생, 화면 말아 올리기, 옆면 렌즈, 말풍선</li>
+<li>방문자에게 방 주인의 꾸민 방 보여 주기</li></ul>
+<div class="cat chg">변경</div><ul>
+<li>첫 가입을 한 화면으로 줄이고, 방 효과 스위치를 하나로 합침</li>
+</section>
+<section class="ver"><h3><span class="vn">v1.0.1</span><span class="vd">2026-12-04 개발, 12/6 출시 기록</span></h3>
+<div class="cat fix">수정</div><ul>
+<li>한국 109 상담 전화 버튼 연결 링크가 잘못되어 있던 문제(1.0 출시본 결함)</li>
+</section>
+<section class="ver"><h3><span class="vn">v1.0</span><span class="vd">2026-12-02 출시 (iOS 빌드 73, 대한민국)</span></h3>
+<p class="vnote">출시까지의 개발과 수정(11/24~12/2)이다.</p>
+<div class="cat add">추가</div><ul>
+<li>재가입 로그인, 심사용 이메일 로그인, 구글 계정 선택창 항상 표시</li>
+<li>민감정보(교회·기도) 별도 동의(65), 기능 안내 투어, 동작 줄이기 안내</li>
+<li>결제 오류 코드 복사 버튼, 결제·환불 안내 문구를 충전 버튼 위에 표시</li></ul>
+<div class="cat fix">수정</div><ul>
+<li>Apple 1.0(62) 심사 거절 대응: 필수 입력 제거, 테스트 문구 정리, 계정 삭제 경로</li>
+<li>회원가입 단계의 "null" 글자 노출</li>
+<li>방 그림이 비어 보이던 문제, 믹서 끄기 반응, 페이더 드래그, 토담이 귀·깜박임·불꽃 움직임</li>
+<li>안드로이드에서 토끼굴 그림이 화면에 복제돼 남던 문제</li>
+<li>줄전구 불빛, 교회 방·관리자 화면 불빛, 태블릿 교회 화면 너비</li>
+<li>심사 직전 개발용 환영 안내창 제거</li>
+</ul></section></section>
+<section class="pane" id="err"><h2>오류 사례</h2><p class="sub2">증상 → 원인 → 조치 → 재발 방지. 확인하지 못한 것은 미확인이라고 쓴다.</p><h3 class="grp">사용자에게 보였던 오류</h3>
+<article class="err"><h4><span class="en">#1</span>한국 109 상담 전화 버튼이 잘못 연결됨 (1.0, 12/4 발견·수정)</h4>
+<p><span class="lab">증상</span>위기 상담 안내의 한국 109 전화 연결 링크가 잘못되어 있었다.</p>
+<p><span class="lab">원인</span>출시본 1.0에 들어간 링크 오류이다.</p>
+<p><span class="lab">조치</span>링크 수정과 버전만 바꾼 긴급 판 1.0.1을 만들었다. 안드로이드 에뮬레이터에서 전화 앱에 109가 뜨는 것을 확인했고(발신은 안 함), 실기기 발신은 미확인이다.</p>
+<p><span class="lab">재발 방지</span>앱 화면이 앱 안에 담겨 있어서 서버만 고쳐서는 고칠 수 없다. 그래서 안전 연락처는 출시 전 점검 목록에 넣었다.</p>
+</article>
+<article class="err"><h4><span class="en">#2</span>안드로이드에서 토끼굴 그림이 복제되어 남음 (11/29)</h4>
+<p><span class="lab">증상</span>방 아래, 꾸미기 미리보기, 방 분위기 미리보기에 방 그림 조각이 겹쳐 남았다.</p>
+<p><span class="lab">원인</span>에뮬레이터에서 효과를 하나씩 꺼 보며 찾았다. 방 층의 CSS 애니메이션 세 가지가 안드로이드 WebView 합성과 맞지 않았고, 꾸미기 미리보기는 팝업 뒤 배경 흐림 효과가 원인이었다.</p>
+<p><span class="lab">조치</span>문제 애니메이션 세 가지를 제거하고, 배경 흐림은 안드로이드에서만 끔. 에뮬레이터에서 깨끗한 것을 확인했다. 실제 안드로이드 폰은 미확인이다.</p>
+<p><span class="lab">재발 방지</span>애니메이션을 추가할 때는 안드로이드 에뮬레이터에서 효과를 켜고 끈 상태를 모두 확인한다.</p>
+</article>
+<article class="err"><h4><span class="en">#3</span>프로젝터 채널을 저장했는데 사라짐 (12/6 발견, 78에서 수정)</h4>
+<p><span class="lab">증상</span>링크와 제목을 입력하고 "목록에 추가" 없이 "저장"을 누르면 입력한 채널이 버려지고 창이 닫혔다. 사용자 화면 녹화로 확인했다.</p>
+<p><span class="lab">원인</span>저장할 때 입력칸 내용을 목록에 넣는 단계가 없었다(서버·계정 문제는 아니었다).</p>
+<p><span class="lab">조치</span>저장 시 입력칸을 먼저 목록에 넣고, 링크나 제목이 틀리면 저장을 멈추고 안내한다. 시뮬레이터에서 확인했고 교체 빌드(iOS 78)로 제출했다. 실기기는 미확인이다.</p>
+<p><span class="lab">재발 방지</span>"저장"과 "추가"가 따로 있는 입력은 둘 중 어느 쪽만 눌러도 입력이 남는지 시험한다.</p>
+</article>
+<article class="err"><h4><span class="en">#4</span>알림 소리가 화면보다 2~3초 늦음 (12/6)</h4>
+<p><span class="lab">증상</span>메시지는 화면에 바로 뜨는데 알림 소리는 2~3초 뒤에 도착했다.</p>
+<p><span class="lab">원인</span>서버가 알림을 내보내는 주기가 10초였다.</p>
+<p><span class="lab">조치</span>2초로 줄였다. 이후 소리는 2초 안쪽으로 들어왔다.</p>
+<p><span class="lab">남은 문제</span>화면과 소리의 도착 순서가 매번 다르다. 원인은 미확인이다. 실시간 연결이 끊긴 뒤 다시 연결하는 처리(1.1.3)와 앱이 열려 있을 때 한 번만 울리게 하는 처리로 이어서 고쳤다.</p>
+</article>
+<article class="err"><h4><span class="en">#5</span>한국어 성경 절이 빠지거나 밀림 (12/9 발견, 1.1.5 수정)</h4>
+<p><span class="lab">증상</span>베드로전서 5장 전체 누락, 절 번호 밀림, 일부 장에서 절 뒤섞임, 일부 절에 "missing verse" 표시.</p>
+<p><span class="lab">원인</span>가져온 성경 원본 자체의 결함이었다.</p>
+<p><span class="lab">조치</span>개역한글 판의 절 번호를 기준으로 31,102절을 다시 맞췄다. 30,247절은 기존 본문, 687절은 제 번호로 이동, 168절은 다른 판에서 가져왔다. 시험을 추가했다.</p>
+<p><span class="lab">한계</span>168절의 인쇄본 전문 대조 검수는 하지 않았다.</p>
+<p><span class="lab">재발 방지</span>외부 본문을 넣을 때 장별 절 수를 다른 번역본과 대조하고 시험에 고정한다.</p>
+</article>
+<article class="err"><h4><span class="en">#6</span>"진정한 사랑이 무엇일까요"에 평안 말씀이 추천됨 (12/12, 사용자 보고)</h4>
+<p><span class="lab">증상</span>사랑이 무엇인지 묻는 기도에 평안을 말하는 구절(골로새서 3:15 등)이 나왔다.</p>
+<p><span class="lab">원인</span>이 문장을 받는 주제 규칙이 없어서 기본 목록(마음 돌봄, 평안 말씀 위주)으로 떨어졌다.</p>
+<p><span class="lab">조치</span>"사랑이 무엇인지 알고 싶을 때" 상황과 본문 41개를 추가했다. 이어서 상황을 150개, 217개로 넓혔다.</p>
+<p><span class="lab">같은 결함</span>"하나님은 어떤 분", "은혜", "영생" 같은 "무엇/누구" 질문도 같은 목록으로 떨어졌다. 이후 상황 확대로 줄였다.</p>
+<p><span class="lab">재발 방지</span>새 주제를 넣을 때 "무엇이다/어떻게 해요" 같은 개념 질문을 시험에 같이 넣는다.</p>
+</article>
+<h3 class="grp">출시 과정의 오류</h3>
+<article class="err"><h4><span class="en">#7</span>Apple 1.0(62) 심사 거절 (11/26)</h4>
+<p><span class="lab">증상</span>심사 기기(iPad Air)에서 거절됐다. 사유 세 가지: ① 생년월일·전화번호 필수 입력 ② 앱에 테스트 상품만 보임 ③ 계정 삭제 안내 부족.</p>
+<p><span class="lab">조치</span>필수 입력을 없앴고, 테스트 문구를 정리했고, 삭제 흐름을 실기기에서 녹화로 확인했다. iPad와 iPhone 실기기에서 샌드박스 충전과 계정 삭제를 확인한 뒤 재제출해 12/2에 승인됐다.</p>
+<p><span class="lab">배운 점</span>개인정보는 꼭 필요한 만큼만 받고, 삭제 기능은 심사자가 찾는 경로에서 보이게 하고 녹화로 증명한다.</p>
+</article>
+<article class="err"><h4><span class="en">#8</span>빌드 65 업로드 실패 (11/27~28)</h4>
+<p><span class="lab">증상</span>업로드가 "App Store Connect 접근 계정이 없다"는 메시지로 실패했다.</p>
+<p><span class="lab">원인</span>개발 도구에 Apple 계정이 로그인되어 있지 않았다.</p>
+<p><span class="lab">조치</span>계정에 로그인한 뒤 업로드가 성공했다. 이 일 때문에 "순서를 건너뛰지 않기" 규칙을 문서로 만들었다.</p>
+</article>
+<article class="err"><h4><span class="en">#9</span>TestFlight에 새 빌드가 안 보임 (12/12)</h4>
+<p><span class="lab">증상</span>업로드 40분 뒤에도 폰 TestFlight에 1.1.5 (89)가 안 올라왔다.</p>
+<p><span class="lab">원인</span>처리는 끝났지만 내부 테스트 그룹에 빌드가 자동으로 배정되지 않았다.</p>
+<p><span class="lab">조치</span>그룹에 빌드를 직접 추가해 "테스트 중"으로 확인했다.</p>
+<p><span class="lab">재발 방지</span>업로드 후 내부 그룹 배정을 확인 단계에 넣었다.</p>
+</article>
+<article class="err"><h4><span class="en">#10</span>Apple 1.1.4가 5일째 심사 대기 (12/8~12/13)</h4>
+<p><span class="lab">증상</span>1.1.4가 심사 대기에서 오래 멈췄다.</p>
+<p><span class="lab">조치</span>12/11 상태 문의를 냈고, 12/13 1.1.4를 심사에서 빼고 1.1.5로 교체 제출해 12/14에 출시했다.</p>
+<p><span class="lab">배운 점</span>심사 대기가 길어지면 이후 변경까지 같이 묶어 새 버전으로 교체하는 편이 더 빨랐다.</p>
+</article></section>
+
+</div><div class="foot"><div class="in"><div>Contact · <a href="mailto:mini1370@gmail.com">mini1370@gmail.com</a></div><div class="links"><a href="../torantoran/">토란토란 · Torantoran</a></div><div>© 2026 MUSIC DOUGH</div></div></div>
+<script>document.getElementById('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;document.querySelectorAll('nav button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.p)});window.scrollTo(0,0)});document.addEventListener('click',function(e){var a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();document.querySelector('nav button[data-p="'+a.dataset.go+'"]').click()})</script>
+</body></html>

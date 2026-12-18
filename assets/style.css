@@ -1,0 +1,37 @@
+:root{--bg:#fbfbf9;--alt:#f4f3ee;--ink:#1d1d1f;--soft:#6e6e73;--line:#d8d7d0;--org:#f0662a;--orgd:#d9531a;--led:#5fa36b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Noto Sans KR',-apple-system,BlinkMacSystemFont,'SF Pro Text','Apple SD Gothic Neo',sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+html[data-lang=ko] [lang=en],html[data-lang=en] [lang=ko]{display:none!important}
+a{color:inherit;text-decoration:none}
+.gnav{position:sticky;top:0;z-index:50;height:48px;background:rgba(251,251,249,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #0000000f}
+.gnav .in{max-width:980px;height:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
+.gnav .logo{font-weight:700;font-size:14px;letter-spacing:.14em;display:flex;align-items:center;gap:9px}
+.gnav .logo i{width:7px;height:7px;border-radius:50%;background:var(--led);box-shadow:0 0 0 2px #d4e6d7}
+.gnav ul{display:flex;gap:26px;margin:0;padding:0;list-style:none;align-items:center}
+.gnav li a{font-size:12.5px;color:#1d1d1fcc}.gnav li a:hover,.gnav li a.cur{color:var(--ink)}.gnav li a.cur{font-weight:500}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:11.5px}
+.lang button{font:inherit;border:0;background:none;padding:3px 10px;color:var(--soft);cursor:pointer}
+html[data-lang=ko] .lang [data-l=ko],html[data-lang=en] .lang [data-l=en]{background:var(--ink);color:#fff}
+.hero{text-align:center;padding:clamp(70px,13vw,150px) 22px clamp(60px,9vw,110px)}
+.hero h1{font-weight:600;font-size:clamp(44px,9.5vw,88px);line-height:1.05;letter-spacing:-.045em;margin:0}
+.hero h1.ko{font-weight:700}
+.hero .tag{font-size:clamp(19px,3vw,28px);font-weight:300;color:var(--soft);margin:22px auto 0;max-width:640px;letter-spacing:-.02em;line-height:1.4}
+.tiles{max-width:980px;margin:0 auto;padding:0 22px 90px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{background:var(--alt);border-radius:22px;padding:44px 28px 36px;text-align:center;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.tile:hover{transform:scale(1.012)}
+.tile h2{font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-.035em;margin:0 0 4px;line-height:1.15}
+.tile p{margin:0;color:var(--soft);font-size:16px}
+.tile .more{color:var(--org);font-size:17px;margin-top:18px}.tile .more:after{content:" ›"}
+.tile img.ic{width:118px;height:118px;border-radius:26.5%;box-shadow:0 14px 34px #0000002b;margin-top:8px}
+.tile .mono{font:400 56px/1 'IBM Plex Mono',monospace;color:var(--org);letter-spacing:-.05em;margin-top:18px}
+.pp{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;font-size:17px;font-weight:500;padding:12px 28px;border-radius:999px;background:var(--org);color:#fff;transition:background .2s}
+.btn:hover{background:var(--orgd)}.btn.o{background:none;color:var(--org);box-shadow:inset 0 0 0 1.5px var(--org)}.btn.o:hover{background:#f0662a12}
+.app{text-align:center;padding:clamp(60px,11vw,120px) 22px 90px}
+.app img.ic{width:clamp(150px,30vw,220px);height:auto;aspect-ratio:1;border-radius:26.5%;box-shadow:0 24px 60px #00000030,0 2px 6px #0000001a}
+.app h1{font-weight:700;font-size:clamp(46px,10vw,92px);line-height:1.05;letter-spacing:-.045em;margin:44px 0 6px}
+.app .en{font-weight:300;font-size:clamp(26px,5vw,44px);letter-spacing:-.03em;color:var(--soft);margin:0}
+.foot{border-top:1px solid var(--line);background:var(--alt);padding:26px 22px 34px;font-size:12px;color:var(--soft)}
+.foot .in{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.foot a:hover{color:var(--ink);text-decoration:underline}.foot .links{display:flex;gap:22px;flex-wrap:wrap}
+@media(max-width:700px){.tiles{grid-template-columns:1fr}.tile{min-height:320px}.gnav ul{gap:14px}.gnav .logo span{display:none}}
